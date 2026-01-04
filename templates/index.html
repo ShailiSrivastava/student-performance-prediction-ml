@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Performance Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <h2>Student Performance Prediction</h2>
+
+        <form method="POST">
+            <label>Attendance (%)</label>
+            <input type="number" name="attendance" required>
+
+            <label>Study Hours per Day</label>
+            <input type="number" name="study_hours" required>
+
+            <label>Previous Marks</label>
+            <input type="number" name="previous_marks" required>
+
+            <button type="submit">Predict Marks</button>
+        </form>
+
+        {% if prediction %}
+            <div class="result">
+                Predicted Marks: {{ prediction | round(2) }}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
